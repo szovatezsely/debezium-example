@@ -2,9 +2,11 @@
 
 ## Background
 This project is part of the learning process of Debezium 
-and based on https://www.youtube.com/watch?v=gurxMenlj9E.
+and based on:
+ - https://www.youtube.com/watch?v=gurxMenlj9E
+ - https://www.youtube.com/watch?v=n0m6r0kXZh8
 
-## How-to-run the application?
+## How-to-run the application without Spring-Boot?
 1. **docker-compose up -v**
 2. Create a **Postgres Server** on the Postgres Admin UI under localhost:5051/.
 ![postgres_server_registration.png](static/postgres_server_registration.png)
@@ -24,3 +26,17 @@ http:/schema-registry:8081 -t postgres.public.customer**
 ![added_customer.png](static/added_customer.png)
 7. Update the Customer to see that update information has appeared as well:
 ![updated_customer.png](static/updated_customer.png)
+
+## What is the purpose on the Spring Boot part?
+We will create a master and a slave service and whenever the master
+service will modify some data in the db, the slave-service will listen
+to that topic and insert that data to the MySQL DB.
+
+## What have been added with Spring Boot?
+1. Customer table don't need to be added manually, Spring Boot completes it.
+2. Endpoints can be used with OpenAPI under
+ - http://localhost:9080/swagger-ui/index.html (for master)
+ - http://localhost:9081/swagger-ui/index.html (for slave).
+3. DebeziumConnector and DebeziumListener were added as Java classes.
+4. MySQL Server and MySQL Workbench had to be installed.
+5. With all insertion on master-service, slave-service related data was modified as well.
